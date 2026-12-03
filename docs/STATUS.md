@@ -1,5 +1,9 @@
 # Faktyczny stan projektu / handoff
 
+## 03.12.2026 — wymagania przesuwanego widoku i klawiatury
+
+Przeanalizowano ograniczenia obecnego kodu: model 40×27 jest związany z TFT, gest pionowy wymusza PAUZĘ, poziomy tylko anuluje tapnięcie; brak API nadawania z UI przez UART1. Użytkownik wymaga większego, ograniczonego pamięcią ekranu, przesuwania X/Y bez zamrażania aktualizacji VT100 oraz podstawowej klawiatury. [Zapis wymagań, propozycje i rachunek RAM](VIEWPORT_KEYBOARD_PLAN.md). Linki do podobnych rozwiązań mają nadejść od użytkownika; wymiary, tryby nawigacji i układ klawiatury nie są zatwierdzonymi ustawieniami. Zmiana tylko dokumentacji, bez kompilacji/testu nowego firmware; v0.3.12 i znany błąd długiej PAUSE bez zmian. Nie otwierano COM5/COM14 ani nie resetowano sprzętu.
+
 ## 17.11.2026 — v0.3.12 wgrana i odebrana fizycznie
 
 Zatwierdzony upload `esp32dev_touch` przez COM5 **SUCCESS9,351 s**, zapis z poprawnym hashem. [Log startu i próby](logs/2026-11-17_v0.3.12_panel_console.txt): wersja0.3.12, ELF22ef38b44…,40×27, NVS odtworzone, native BT/Wi-Fi OFF. [Wynik](logs/2026-11-17_v0.3.12_panel_result.json), [pełny opis](TOOLBAR_v0.3.12.md). Użytkownik potwierdził poprawny pasek/kropkę, pauzę, gesty, duży WZNOW, zielony postęp CAL/anulowanie i zmianę kropki **niebieska→szara→niebieska**. STATE GPIO35=0/1 potwierdzone logiem, końcowo connected=1. T_CS naGPIO33.
